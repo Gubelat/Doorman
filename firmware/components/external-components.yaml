@@ -1,5 +1,7 @@
 # Import Components
 
 external_components:
-  - source: github://azoninc/doorman@${branch}
-    refresh: 60s
+  # fork-test: load Doorman components from Gubelat's fork so the
+  # captive_portal DOMAIN fix is picked up before the upstream PR is merged.
+  - source: github://Gubelat/doorman@fork-test
+    refresh: 0s

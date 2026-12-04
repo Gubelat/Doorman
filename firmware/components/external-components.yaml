@@ -1,7 +1,21 @@
 # Import Components
 
 external_components:
-  # fork-test: load Doorman components from Gubelat's fork so the
-  # captive_portal DOMAIN fix is picked up before the upstream PR is merged.
-  - source: github://Gubelat/doorman@fork-test
-    refresh: 0s
+  # fork-test workaround: pull Doorman's own components from upstream
+  # (azoninc@master is already cached on the HA builder, so no fresh clone
+  # of the large fork is needed here) but EXCLUDE captive_portal, so
+  # ESPHome core's captive_portal (which defines DOMAIN) is used instead
+  # of Doorman's vendored copy. This avoids the second clone of the fork
+  # and sidesteps the captive_portal DOMAIN ImportError.
+  # Only the firmware YAML (base.yaml etc.) comes from the fork via the
+  # package include; the components come from upstream.
+  - source: github://azoninc/doorman@master
+    components:
+      - configo
+      - hardware
+      - homekit
+      - homekit_bridge
+      - tc_bus
+      - tc_bus_device
+      - tc_bus_serial
+    refresh: 60s
